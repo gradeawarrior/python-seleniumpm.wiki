@@ -30,9 +30,9 @@ A typical *LoginPage* would look like the following::
     from seleniumpm.locator import Locator
     from seleniumpm.webelements.button import Button
     from seleniumpm.webelements.textfield import TextField
-    from seleniumpm.webpage import Webpage as BasePage
+    from seleniumpm.webpage import Webpage
 
-    class LoginPage(BasePage):
+    class LoginPage(Webpage):
         def __init__(self, driver, url=None):
             super(LoginPage, self).__init__(driver, url)
             self.username_textfield = TextField(driver, Locator.by_id("login-input-username"))
@@ -44,7 +44,7 @@ A typical *LoginPage* would look like the following::
             self.username_textfield.clear().type(username)
             self.password_textfield.clear().type(password)
             self.login_button.click()
-            from lib.tintri.selenium.pages.homepage import HomePage
+            from companyxyz.selenium.pages.homepage import HomePage
             homepage = HomePage(self.driver)
             return homepage.wait_for_page_load().validate() if validate else homepage
 
