@@ -19,4 +19,4 @@ The GooglePage used in the above example looks like the following::
 
 You should notice that most of the operations except for get_result_links() are not visible on the GooglePage class. That is because the basic behaviors are either part of the Webpage or the TextField (aka an Element) type.
 
-For more information about writing your PageObject's in SeleniumPM, please direct your attention to [SeleniumPM Page Object Model wiki](https://github.com/gradeawarrior/python-seleniumpm/wiki/Page-Object-Model)
+For more information about writing your PageObject's in SeleniumPM, please direct your attention to (SeleniumPM Page Object Model wiki)[https://github.com/gradeawarrior/python-seleniumpm/wiki/Page-Object-Model]
