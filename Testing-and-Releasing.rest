@@ -1,0 +1,46 @@
+1. Uprev the version in seleniumpm/__init__.py
+++++++++++++++++++++++++++++++++++++++++++++++
+
+You'll need to uprev the *__version__* attribute in *seleniumpm/__init__.py*::
+
+	...
+	
+	__title__ = 'seleniumpm'
+	__version__ = '1.0.0'
+	__build__ = 0x021000
+	__author__ = 'Peter Salas'
+	__license__ = 'Apache 2.0'
+	
+	...
+	
+Commit and push your changes to Github!
+
+2. Update HISTORY.md
+++++++++++++++++++++
+
+You should update the Release Notes with the high-level changes contained within the release. If not ready to publish in Step 4 below, then put *UN-RELEASED* to denote that the feature is still under development has not been published to Pypi.
+
+3. Test your code!
+++++++++++++++++++
+
+For goodness' sake! You should always be writing and running the UnitTests::
+
+    make test
+
+At this moment, it requires a *standalone-selenium-server* running locally. If you are running on a Mac, I recommend installing selenium-server-runner_ to get your system up-and-running in no time!
+
+4. Upload your package to PyPI Test
++++++++++++++++++++++++++++++++++++
+
+Run::
+
+    make publish.test
+	
+You should get no errors, and should also now be able to see your library in the test PyPI repository.
+
+5. Upload to PyPI Live
+++++++++++++++++++++++
+
+Once you've successfully uploaded to PyPI Test, publish your changes to Live::
+
+    make publish
