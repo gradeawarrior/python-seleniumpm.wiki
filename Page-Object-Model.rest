@@ -1,4 +1,4 @@
-The GooglePage used example was created in the following way::
+The GooglePage used in the example was created in the following way::
 
     from selenium.webdriver.common.by import By
     from seleniumpm.webpage import Webpage
