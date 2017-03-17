@@ -1,3 +1,6 @@
+The GooglePage Example
+----------------------
+
 The GooglePage used in the example was created in the following way::
 
     from selenium.webdriver.common.by import By
@@ -18,3 +21,35 @@ The GooglePage used in the example was created in the following way::
             return links
 
 You should notice that most of the operations except for get_result_links() are not present on the GooglePage class. That is because the basic behaviors are either part of the Webpage or the TextField (aka an Element) type.
+
+A Typical LoginPage
+-------------------
+
+A typical *LoginPage* would look like the following::
+
+    from seleniumpm.locator import Locator
+    from seleniumpm.webelements.button import Button
+    from seleniumpm.webelements.textfield import TextField
+    from seleniumpm.webpage import Webpage as BasePage
+
+    class LoginPage(BasePage):
+        def __init__(self, driver, url=None):
+            super(LoginPage, self).__init__(driver, url)
+            self.username_textfield = TextField(driver, Locator.by_id("login-input-username"))
+            self.password_textfield = TextField(driver, Locator.by_id("login-input-password"))
+            self.login_button = Button(driver, Locator.by_id("login-button"))
+
+        def login(self, username, password, validate=False):
+            self.wait_for_page_load()
+            self.username_textfield.clear().type(username)
+            self.password_textfield.clear().type(password)
+            self.login_button.click()
+            from lib.tintri.selenium.pages.homepage import HomePage
+            homepage = HomePage(self.driver)
+            return homepage.wait_for_page_load().validate() if validate else homepage
+
+        def is_logged_in(self):
+            return not self.is_logged_out()
+
+        def is_logged_out(self):
+            return self.username_textfield.is_present(timeout=10) and self.password_textfield.is_present(timeout=0)
